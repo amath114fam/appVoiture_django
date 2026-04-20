@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content  %}
+
+<section class="contact">
+    <div class="carte" id="img-login">
+        <img src="/static/images/baniere1.png" alt="">
+    </div>
+    <form method="post" action="{% url 'inscription' %}">
+        {% csrf_token %}
+        <p style="color: #3374FF; font-weight: bold;">S'inscrire</p>
+        <input type="text" placeholder="Votre nom"  name="username">
+        <input type="email" placeholder="Votre email"  name="email">
+        <input placeholder="Votre mot de passe" type="password"
+                            name="password1" 
+                            required autocomplete="new-password" />
+        <input placeholder="Confirmer votre mot de passe" type="password"
+                            name="password2" 
+                            required autocomplete="new-password" />
+
+                            <button type="submit">S'inscrire</button>
+        <p class="compte">Déjà inscrire <a href="{% url "login" %}">Se connecter</a></p>
+        
+    </form>  
+</section>
+{% endblock  %}

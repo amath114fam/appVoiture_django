@@ -1,0 +1,1486 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #28a745;
+  /* Vert */
+  color: white;
+  padding: 15px;
+  border-radius: 5px;
+  z-index: 1000;
+  opacity: 0.9;
+  transition: opacity 0.5s ease;
+}
+
+/* *************************************************nav***************************** */
+.nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 50px;
+  transition: 0.5s ease-in-out;
+  box-shadow: 2px 2px 10px 2px rgb(0, 0, 0.2)
+}
+
+.nav .spane {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav i {
+  font-weight: bold;
+  font-size: 1.5rem;
+  display: none;
+}
+
+#exit {
+  display: none;
+}
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav ul li a {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nav ul li i {
+  color: #3374FF;
+}
+
+.active {
+  color: black;
+}
+
+.nav ul li a:hover {
+  color: black;
+}
+
+#spano:hover {
+  color: black;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.logo span {
+  color: black;
+}
+
+.contacter a {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contacter a:hover {
+  color: black;
+}
+
+/* *****************************************section header************************************* */
+.header {
+  padding: 50px 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  background: linear-gradient(to left, #3374FF, #fff);
+  height: 100%;
+}
+
+.headerDescript {
+  display: flex;
+  flex-direction: column;
+  /* width: 40%; */
+  gap: 2rem;
+}
+
+.headerDescript h1 span {
+  color: #3374FF;
+}
+
+.headerDescript a {
+  text-align: center;
+  width: 10rem;
+  margin-top: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(to left, #3374FF, #fff);
+  padding: 0.5rem;
+  font-weight: bold;
+  border-radius: 30px;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.headerImg {
+  width: 600px;
+}
+
+/* *************************************section*********************************** */
+.descript {
+  text-align: center;
+  padding: 10px;
+  position: relative;
+}
+
+.sectionVoiture h1 span {
+  color: #3374FF;
+
+}
+
+.sectionVoiture h1 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ******************************************sectionvoiture***************************** */
+.voiture {
+  display: grid;
+  align-items: center;
+  padding: 20px 50px;
+  grid-template-columns: repeat(auto-fit, minmax(350px, auto));
+  height: 100%;
+  gap: 1.5rem;
+  background: #fff;
+}
+
+.cart-voiture {
+  position: relative;
+  background: #fff;
+  padding: 10px 10px;
+}
+.cart-voiture .see{
+  position: absolute;
+  top: 0;
+  right: 2%;
+}
+.cart-voiture img {
+  border-radius: 10px;
+  width: 100%;
+  transition: 0.5s ease-in-out;
+}
+
+.cart-car a {
+  position: absolute;
+  right: 0;
+  text-align: center;
+  width: 10rem;
+  bottom: 0%;
+  margin-top: 1rem;
+  background-color: #3374FF;
+  padding: 0.5rem;
+  border-radius: 10px;
+  /* border-radius: 30px; */
+  font-size: 1rem;
+  color: #fff;
+  font-weight: 900;
+}
+
+.cart-car a:hover {
+  color: #3374FF;
+  background: black;
+}
+
+/* ***************************************experience********************************** */
+.experiences {
+  padding: 20px;
+}
+
+.experiences h1 {
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.experiences h1 span {
+  color: #3374FF;
+}
+
+/* *************************************propos******************************* */
+.propos {
+  padding: 20px 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, auto));
+  height: 100%;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.propos img {
+  /* position: relative; */
+  opacity: 0;
+  transform: translateX(100px);
+  /* Déplace l'image hors de la vue */
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  /* Transition pour l'animation */
+}
+
+.propos img.visible {
+  opacity: 1;
+  transform: translateX(0);
+  /* Remet l'image dans la vue */
+}
+
+.textPropos {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.textPropos h1 {
+  margin-bottom: 1rem;
+}
+
+.textPropos p span {
+  font-weight: bold;
+}
+
+.textPropos p {
+  margin-bottom: 1rem;
+}
+
+/* *************************************clients******************************* */
+
+.client h1 {
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.client h1 span {
+  color: #3374FF;
+}
+
+.reactClient {
+  padding: 20px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, auto));
+  align-items: center;
+  height: 100%;
+  gap: 1.5rem;
+}
+
+.reactClient img {
+  height: 80px;
+  border-radius: 30%;
+}
+
+.client-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 20px;
+  box-shadow: 2px 2px 10px 2px rgb(0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.8s ease;
+}
+.client-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.client-content:hover {
+  background: #3374FF;
+}
+
+.client-content:hover p {
+  color: #fff;
+}
+
+.client-content:hover h2 {
+  color: #fff;
+}
+
+/* ******************************contact****************************** */
+.contact {
+  padding: 20px 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, auto));
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.contact form {
+  position: relative;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  border-radius: 20px;
+  gap: 2rem;
+  width: 100%;
+  box-shadow: 2px 2px 10px 2px rgb(0, 0, 0.2);
+}
+
+.carte {
+  width: 100%;
+}
+
+#maps {
+  height: 550px;
+  width: 100%;
+  border-radius: 30px;
+}
+
+.contact form input {
+  padding: 20px;
+  outline: none;
+  border: none;
+  border-radius: 30px;
+  border-left: 1px solid black;
+  border-bottom: 1px solid black;
+  /* margin-bottom: 1rem; */
+}
+
+.contact form textarea {
+  padding: 3rem;
+  outline: none;
+  border: none;
+  border-radius: 30px;
+  border-left: 1px solid black;
+  border-bottom: 1px solid black;
+}
+
+.contact button {
+  padding: 15px;
+  width: 100%;
+  font-size: 1em;
+  border-radius: 30px;
+  background-color: #3374FF;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+}
+
+.contact button:hover {
+  cursor: pointer;
+}
+
+.contact form a {
+  color: #3374FF;
+}
+
+form .compte {
+  align-items: center;
+  position: absolute;
+  right: 1%;
+  bottom: 2%;
+}
+
+/* **************************************location********************************* */
+#imagevoiture {
+  box-shadow: 2px 2px 10px 2px rgb(0, 0, 0.2);
+  padding: 10px;
+}
+
+#imageList {
+  width: 100px;
+}
+
+.location {
+  padding: 50px;
+  position: relative;
+}
+
+.location form {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(250px, auto));
+  gap: 1.5rem;
+}
+
+.location form label {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.location form .user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.location form input {
+  padding: 20px;
+  width: 60%;
+  border: none;
+  border-radius: 30px;
+  border-bottom: 2px solid #3374FF;
+  border-left: 2px solid #3374FF;
+  outline: none;
+}
+
+.button {
+  font-size: 1rem;
+  margin-top: 2rem;
+  padding: 20px;
+  border: none;
+  background-color: #3374FF;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  border-radius: 30px;
+  width: 10%;
+  position: absolute;
+  right: 5%;
+  bottom: 1%;
+  cursor: pointer;
+}
+
+/* ***************************************formselect********************************************* */
+#carForm {
+  display: flex;
+  flex-direction: column;
+}
+
+#carForm label {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+#carForm select {
+  padding: 1.5rem;
+  background: #3374FF;
+  color: #fff;
+  outline: none;
+}
+
+.locations form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+}
+#carForm select {
+  width: 30%;
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: #3374FF;
+  color: #fff;
+  outline: none;
+}
+
+.location form .user select {
+  width: 30%;
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: #3374FF;
+  color: #fff;
+  outline: none;
+}
+
+#spano {
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  color: #3374FF;
+  background: none;
+}
+
+#spano:hover {
+  color: black;
+}
+
+.mycar {
+  width: 20%;
+  background: #3374FF;
+  text-align: center;
+  padding: 10px;
+  border-radius: 30px;
+}
+
+.mycar p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ****************************************footer**************************** */
+.piedPage {
+  background: #f9fbfd;
+  padding: 20px 50px;
+  display: grid;
+  /* align-items: center; */
+  grid-template-columns: repeat(auto-fit, minmax(17rem, auto));
+  gap: 1.5rem;
+}
+
+.foot-content .traitFoot {
+  width: 20%;
+  height: 3px;
+  background: #fff;
+  margin-bottom: 1rem;
+}
+
+.iconFoot {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.iconFoot i {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: #3c3c5c;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.iconFoot i:hover {
+  background: #f5862e;
+  margin-bottom: 0.5rem;
+}
+
+.link ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.link ul li {
+  list-style: none;
+}
+
+.link ul li a {
+  text-decoration: none;
+  color: white;
+  transition: 0.2s ease-in-out;
+}
+
+/* .link ul{
+    margin-left: -2rem;
+} */
+.link ul li a:hover {
+  padding-left: 1rem;
+  color: black;
+}
+
+#reseau {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+#reseau li a {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 50px;
+  padding: 10px;
+  color: black;
+}
+
+.copyright {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.copyright ul {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.copyright ul li {
+  list-style: none;
+}
+
+.copyright ul li a {
+  text-decoration: none;
+  color: white;
+}
+
+.piedPage {
+  background: #3374FF;
+  background-size: cover;
+}
+
+.foot-content p {
+  color: white;
+}
+
+.copyright p {
+  color: white;
+}
+
+.copyright {
+  padding: 20px;
+  background: #98aedf;
+}
+
+/* *************************************oscialle******************************************** */
+.oscillating-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#dot {
+  width: 20px;
+  height: 20px;
+  margin: 20px 10px;
+  background-color: black;
+  border-radius: 50%;
+  /* Forme ronde */
+  animation: oscillate 0.6s infinite alternate;
+  /* Animation */
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  margin: 20px 10px;
+  background-color: #3374FF;
+  border-radius: 50%;
+  /* Forme ronde */
+  animation: oscillate 0.6s infinite alternate;
+  /* Animation */
+}
+
+/* ************************************écrit*********************************************** */
+.animated-text {
+  overflow: hidden;
+  /* Masque le texte qui dépasse */
+  white-space: nowrap;
+  /* Empêche le retour à la ligne */
+  animation: typing 4s steps(30, end) infinite, blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+    /* Commence avec une largeur de 0 */
+  }
+
+  to {
+    width: 100%;
+    /* Élargit à la largeur du texte */
+  }
+}
+
+@keyframes blink-caret {
+
+  from,
+  to {
+    border-color: transparent;
+    /* Le curseur est invisible */
+  }
+
+  50% {
+    border-color: black;
+    /* Le curseur devient visible */
+  }
+}
+
+/* ******************************************dashadmin********************************** */
+.contentAdmin {
+  width: 100%;
+  display: flex;
+  gap: 2rem;
+}
+
+
+.guideAdmin {
+  padding: 20px;
+  display: flex;
+  gap: 15rem;
+}
+
+.guideAdmin .car {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.container .car {
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  background: #3374FF;
+  box-shadow: 2px 2px 10px 2px rgb(0, 0, 0.2);
+  border-left: 3px solid #f5862e;
+}
+
+#dashlocation .table,
+#dashvoiture .table,
+#dashpaiement .table {
+  background: #3374FF !important;
+}
+/* *************************************************************************all Dash */
+.allDash{
+  display: flex;
+}
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20%;
+  background: #fff;
+  min-height: 100vh;
+  transition: 0.5s ease-in-out;
+}
+
+.dashboard h3 {
+  background: #3374FF;
+  padding: 5px 20px;
+  text-align: center;
+  color: white;
+}
+
+.dashboard ul {
+  padding-top: 20px;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboard ul li a {
+  display: flex;
+  align-items: center;
+}
+
+.dashboard ul li a i {
+  padding-right: 10px;
+}
+
+.dashboard ul li {
+  border-bottom: 1px solid #3374FF;
+}
+
+.dashboard ul li i,
+a {
+  color: #3374FF;
+  font-weight: bold;
+  padding: 10px;
+}
+
+.dashboard ul li a:hover {
+  background: #3374FF;
+  color: #fff;
+}
+
+.dashboard ul li a:hover i {
+  background: #3374FF;
+  color: #fff;
+}
+.headBodyDash{
+  background: #fff;
+  width: 100%;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.headBodyDash h2{
+  font-weight: bold;
+  color: #3374FF;
+}
+.adminDetail{
+  display: flex;
+  align-items: center;
+}
+.adminDetail a{
+  color: #fff;
+  background:#3374FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+.adminDetail p{
+  padding-left: 10px;
+  font-weight: bold;
+}
+.adminDetail p span{
+  color: #3374FF;
+}
+.bodyDash {
+  background: #ececec;
+  display: flex;
+  flex-direction: column;
+  /* grid-template-columns: repeat(auto-fit,minmax(600px,auto)); */
+  flex-grow: 1; /* Permet à .bodyDash d'occuper tout l'espace restant */
+}
+.voitureStatut{
+  margin-top: 20px;
+  padding: 10px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,auto));
+  gap: 15px;
+  align-items: center;
+}
+.cartStatut{
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+}
+.cartStatut p{
+  font-weight: bold;
+  color: white;
+}
+.cartStatut span{
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+.tableLocation{
+  padding: 10px 20px;
+}
+.tableVoiture{
+  padding: 10px 20px;
+}
+.tablePaiement{
+  padding: 10px 20px;
+}
+.cardView{
+  padding: 10px 20px;
+}
+.table {
+  background-color: #3374FF !important;
+  color: white !important;
+  border-radius: 10px !important;
+}
+
+.table th,
+.table td {
+  background-color: #3374FF !important;
+  color: white !important;
+}
+
+.table thead th {
+  background-color: #2457cc !important; 
+  color: white !important;
+}
+
+.navbar {
+  max-width: 100vw; /* la navbar ne dépasse jamais l'écran */
+  overflow-x: hidden;
+}
+.table-responsive {
+  max-width: 100vw;   /* jamais plus large que l’écran */
+  overflow-x: auto;   /* scroll horizontal si besoin */
+}
+caption {
+  caption-side: top !important; /* remet le titre au-dessus */
+}
+/* ******************************************media************************************************** */
+@media (max-width:1216px) {
+  .header {
+    padding: 20px 80px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to left, #3374FF, #fff);
+    height: 100vh;
+  }
+
+  .header img {
+    width: 350px;
+    margin-left: 30%;
+  }
+
+  .propos {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  .propos img {
+    gap: 0.5rem;
+    width: 200px;
+    margin-left: 30%;
+  }
+
+
+}
+
+@media (max-width:1030px) {
+  .header {
+    padding: 20px 80px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to left, #3374FF, #fff);
+    height: 100%;
+  }
+
+  .propos {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .propos img {
+    gap: 0.5rem;
+    width: 350px;
+    margin-left: 30%;
+  }
+
+  .contact form {
+    height: 550px;
+  }
+
+  .cart-car a {
+    width: 6rem;
+    background-color: #3374FF;
+    padding: 0.5rem;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:978px) {
+
+  #img-login {
+    display: none;
+  }
+  .dashboard{
+    position: absolute;
+    top: 10%;
+    transition: 0.5s ease-in-out;
+    left: -100%;
+    z-index: 2000;
+  }
+}
+
+@media (max-width:884px) {
+  .nav ul {
+    transition: 0.5s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-direction: column;
+    background: linear-gradient(to left, #3374FF, #fff);
+    padding: 20px 20px;
+    position: fixed;
+    width: 90%;
+    right: -100%;
+    border-radius: 10px;
+    top: 15%;
+    opacity: 0.9;
+  }
+
+  .nav .spane {
+    transition: 0.5s all ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-direction: column;
+    background: #3374FF;
+    padding: 20px 20px;
+    position: fixed;
+    right: -100%;
+    top: 10%;
+  }
+
+  .nav i {
+    font-weight: bold;
+    font-size: 1.5rem;
+    display: block;
+  }
+
+  #spano:hover {
+    padding: 5px 10px;
+    background: #fff;
+  }
+
+  .spane span:hover {
+    padding: 5px 10px;
+    background: #fff;
+  }
+
+  .nav ul li a:hover {
+    padding: 5px 10px;
+    background: #fff;
+  }
+
+  .button {
+    width: 20%;
+    background: #3374FF;
+    text-align: center;
+    padding: 2%;
+    border-radius: 30px;
+    font-size: 0.5rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:835px) {
+  .voiture {
+    padding: 20px;
+  }
+
+  .header {
+    padding: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to left, #3374FF, #fff);
+    height: 100%;
+  }
+
+  .cart-car a {
+    width: 7rem;
+    background-color: #3374FF;
+    padding: 0.3rem;
+  }
+
+  .propos {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .propos img {
+    gap: 0.5rem;
+    width: 350px;
+    margin-left: 30%;
+  }
+
+  .contact {
+    padding: 20px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .copyright ul li a {
+    font-size: 10px;
+    text-wrap: nowrap;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:810px) {
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:770px) {
+  .contact {
+    padding: 20px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:652px) {
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:610px) {
+  #tof {
+    width: 350px;
+  }
+}
+
+@media (max-width:610px) {
+
+  .header img {
+    width: 350px;
+    margin-left: 15%;
+  }
+
+  .propos img {
+    gap: 0.5rem;
+    width: 350px;
+    margin-left: 15%;
+  }
+
+  .copyright {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:582px) {
+  .mycar {
+    width: 20%;
+    background: #3374FF;
+    text-align: center;
+    padding: 2%;
+    border-radius: 30px;
+  }
+
+  .mycar p {
+    font-size: 0.5rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+
+  .header img {
+    width: 250px;
+    margin-left: 20%;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:529px) {
+  .voiture{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .propos {
+    height: 100%;
+  }
+
+  .propos img {
+    gap: 0.5rem;
+    width: 150px;
+    margin-left: 30%;
+  }
+
+  #table {
+    width: 450px;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:430px) {
+  .location form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo {
+    margin-left: -2rem;
+  }
+
+  .header {
+    padding: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to left, #3374FF, #fff);
+    height: 100%;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .header img {
+    width: 200px;
+    margin-left: 15%;
+  }
+
+  .descript h1 {
+    font-size: 20px;
+  }
+
+  .voiture {
+    height: 100%;
+    padding: 20px 20px;
+  }
+
+  .cart-car a {
+    width: 6rem;
+    background-color: #3374FF;
+    padding: 0.5rem;
+  }
+
+  .experiences h1 {
+    font-size: 20px;
+  }
+
+  .propos {
+    height: 100%;
+  }
+
+  .propos img {
+    gap: 0.5rem;
+    width: 200px;
+    margin-left: 20%;
+  }
+
+  .propos h1 {
+    font-size: 15px;
+  }
+
+  .propos p {
+    font-size: 13px;
+  }
+
+  .client h1 {
+    font-size: 20px;
+  }
+
+  .contact {
+    padding: 20px;
+  }
+
+  .contact form {
+    height: 100%;
+  }
+
+  #maps {
+    height: 400px;
+  }
+
+  .contact form input {
+    padding: 10px;
+  }
+
+  .contact button {
+    padding: 15px;
+    width: 100%;
+    font-size: 1em;
+    border-radius: 30px;
+    background-color: #3374FF;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+  }
+
+  .contact form textarea {
+    padding: 1.5rem;
+  }
+
+  .piedPage {
+    padding: 20px 20px;
+  }
+
+  .copyright ul {
+    display: flex;
+  }
+
+  .copyright ul li a {
+    font-size: 8px;
+    text-wrap: nowrap;
+  }
+
+  .copyright {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .button {
+    font-size: 1rem;
+    margin-top: 2rem;
+    padding: 10px;
+    border: none;
+    background-color: #3374FF;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    border-radius: 30px;
+    width: 30%;
+    position: absolute;
+    right: 1%;
+    bottom: 0.5%;
+    cursor: pointer;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:395px) {
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:385px) {
+  .header {
+    padding: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(to left, #3374FF, #fff);
+    height: 100%;
+  }
+
+  .header img {
+    width: 200px;
+    margin-left: 20%;
+  }
+
+  .voiture {
+    height: 100%;
+    padding: 20px 20px;
+  }
+
+  .propos {
+    height: 100%;
+  }
+
+  .propos img {
+    gap: 0.5rem;
+    width: 200px;
+    margin-left: 20%;
+  }
+
+  .copyright ul {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .copyright ul li a {
+    font-size: 6px;
+    text-wrap: nowrap;
+  }
+
+  .button {
+    font-size: 1rem;
+    margin-top: 2rem;
+    padding: 10px;
+    border: none;
+    background-color: #3374FF;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    border-radius: 30px;
+    width: 30%;
+    position: absolute;
+    right: 1%;
+    bottom: 0.5%;
+    cursor: pointer;
+  }
+
+  #img-login {
+    display: none;
+  }
+}
+
+@media (max-width:325px) {
+  .reactClient {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .location .user {
+    padding-right: 35px;
+  }
+
+  #lab {
+    text-wrap: nowrap;
+  }
+
+  #img-login {
+    display: none;
+  }
+
+  .location form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media print {
+  #no-print {
+    display: none;
+  }
+
+  form .compte {
+    bottom: 0;
+  }
+}
+
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes oscillate {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-15px);
+  }
+}
+
+

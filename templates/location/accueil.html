@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content  %}
+
+
+<!-- HEADER -->
+<section class="header" id="header">
+    <div class="headerDescript">
+        <h1>Bienvenue chez <span>FAM'S </span>CARS</h1>
+        <p>Nous sommes votre partenaire de confiance pour la location de voitures.</p>
+
+        <div class="sectionVoiture">
+            <h1 class="animated-text">Votre confort, <span> notre priorité</span></h1>
+        </div>
+
+        <div class="sectionVoiture">
+            <i>Cliquer sur <strong>Louer</strong> pour en profiter</i>
+        </div>
+    </div>
+
+    <img class="headerImg" src="/static/images/baniere1.png" alt="">
+</section>
+
+<!-- VOITURES (STATIQUE EXEMPLE) -->
+<section class="voiture" id="voiture">
+    {% for voiture in voitures  %}
+    <div class="cart-voiture">
+        <img src="{{voiture.image.url}}" alt="">
+        <div class="cart-car">
+            <h2>Marque: Toyota</h2>
+            <p><strong>Modèle: {{voiture.modele}}</strong></p>
+            <p><strong>Matricule: {{voiture.marque}}</strong></p>
+            <p><strong>Prix: {{voiture.prix}} FCFA</strong></p>
+            {% if voiture.statut == "en_location" %}
+            <p><strong>Statut: </strong><strong style="color:red">En location</strong></p>
+            {% else %}
+            <p><strong>Statut: </strong><strong style="color:green">Disponible</strong></p>
+            <a href="{% url "creer_location" voiture.id_voiture %}">Louer</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+</section>
+
+<!-- A PROPOS -->
+<section class="experiences">
+    <h1>A PROPOS DE <span>FAM'S CARS</span></h1>
+    <div class="oscillating-dots">
+        <div class="dot"></div>
+        <div id="dot" class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</section>
+<section class="propos" id="propo">
+    <div class="textPropos">
+        <h1>Pourquoi nous?</h1>
+        <p>Chez <span>FAM'S CARS</span>, nous nous engageons à offrir une expérience de location de voiture inégalée. Notre flotte diversifiée répond à tous vos besoins, qu'il s'agisse d'un voyage d'affaires ou d'une escapade en famille. Nous garantissons des véhicules impeccables, régulièrement entretenus pour votre sécurité et votre confort.</p>
+        <p>Notre équipe professionnelle est à votre écoute, prête à vous conseiller sur le choix du véhicule idéal. Avec des tarifs compétitifs et transparents, il n'y a pas de frais cachés. De plus, notre processus de réservation rapide et facile vous permet de gagner du temps.</p>
+        <p>Choisir <span>FAM'S CARS</span>, c'est opter pour la fiabilité, la qualité de service et une passion pour la mobilité. Faites confiance à notre expertise pour rendre vos trajets agréables et sans stress.</p>
+    </div>
+    <img src="/static/images/baniere1.png" alt="">
+</section>
+<div class="experiences">
+    <h1>NOS <span>CLIENTS </span></h1>
+</div>
+<section class="reactClient">
+    <div class="client-content">
+        <img src="/static/images/client1.jpg" alt="">
+        <h2>Wizzy</h2>
+        <p>"FAMTRANSPORT a transformé notre road trip en une expérience incroyable avec des voitures confortables et un service exceptionnel "</p>
+    </div>
+    <div class="client-content">
+        <img src="/static/images/client2.jpg" alt="">
+        <h2>Elhadj</h2>
+        <p>Un service rapide et professionnel, FAMTRANSPORT a dépassé nos attentes lors de notre réservation de véhicule et il a fait</p>
+    </div>
+    <div class="client-content">
+        <img src="/static/images/client3.jpg" alt="">
+        <h2>Ben Alain</h2>
+        <p>"Nous avons loué une voiture pour nos vacances et tout a été parfait, de la réservation à la restitution. Merci FAMTRANSPORT"</p>
+    </div>
+</section>
+<div class="experiences">
+    <h1>NOUS <span>CONTACTER</span></h1>
+</div>
+<section class="contact" id="contacte">
+    <div class="carte">
+        <iframe id="maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3858.2240361457466!2d-17.449271026292706!3d14.756404273245932!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec10d17202daf73%3A0xe1d59c208f514922!2sTerrain%20ACAPES!5e0!3m2!1sfr!2ssn!4v1747262349513!5m2!1sfr!2ssn"  style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <form action="" method="post" onsubmit="return sendMail();">
+        <p>Nous contacter</p>
+        <input type="text" id="nom" name="name" placeholder="Votre nom">
+        <input type="email" id="mail" name="email" placeholder="Votre email">
+        <textarea id="texter" name="message" placeholder="Votre message"></textarea>
+        <button type="submit" >ENVOYER LE MESSAGE</button>
+    </form>  
+</section>
+
+
+{% endblock  %}
+

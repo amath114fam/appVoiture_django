@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block content  %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/reservation.css' %}">
+<body>
+  <main class="page">
+    <section class="card">
+
+      <!-- Côté image -->
+      <div class="card__media">
+        {% if reservation_data.voiture_image %}
+          <img src="{{ reservation_data.voiture_image.url}}" alt="{{ reservation_data.voiture_marque }} {{ reservation_data.voiture_modele }}" />
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80" alt="Voiture" />
+        {% endif %}
+        <span class="badge">Paiement sécurisé</span>
+
+        <!-- Récap réservation -->
+        <div class="recap-box">
+          <div class="recap-item">
+            <span class="recap-label">Voiture</span>
+            <span class="recap-value">{{ reservation_data.voiture_marque }} {{ reservation_data.voiture_modele }}</span>
+          </div>
+          <div class="recap-item">
+            <span class="recap-label">Prix / jour</span>
+            <span class="recap-value">{{ reservation_data.voiture_prix }} FCFA</span>
+          </div>
+          <div class="recap-item">
+            <span class="recap-label">Début</span>
+            <span class="recap-value">{{ reservation_data.dateDebut }}</span>
+          </div>
+          <div class="recap-item">
+            <span class="recap-label">Fin</span>
+            <span class="recap-value">{{ reservation_data.dateFin }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Côté formulaire -->
+      <div class="card__body">
+        <header>
+          <a href="javascript:history.back()" class="lien-retour">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
+            Modifier la réservation
+          </a>
+          <p class="eyebrow" style="margin-top: 16px;">Étape finale</p>
+          <h1 class="title">Choisissez votre moyen de paiement</h1>
+          <p class="subtitle">Votre réservation sera confirmée immédiatement après le paiement.</p>
+        </header>
+
+        {% if erreur %}
+          <p class="erreur">⚠ {{ erreur }}</p>
+        {% endif %}
+
+        <form method="POST" id="paiementForm">
+          {% csrf_token %}
+
+          <!-- Méthodes -->
+          <div class="methodes">
+
+            <div class="methode-option">
+              <input type="radio" name="methode" id="carte" value="carte" required />
+              <label class="methode-label" for="carte">
+                <span class="methode-icon">💳</span>
+                <span class="methode-nom">Carte bancaire</span>
+              </label>
+            </div>
+
+            <div class="methode-option">
+              <input type="radio" name="methode" id="mobile_money" value="mobile_money" />
+              <label class="methode-label" for="mobile_money">
+                <span class="methode-icon">📱</span>
+                <span class="methode-nom">Mobile Money</span>
+              </label>
+            </div>
+
+            <div class="methode-option">
+              <input type="radio" name="methode" id="virement" value="virement" />
+              <label class="methode-label" for="virement">
+                <span class="methode-icon">🏦</span>
+                <span class="methode-nom">Virement</span>
+              </label>
+            </div>
+
+            <div class="methode-option">
+              <input type="radio" name="methode" id="especes" value="especes" />
+              <label class="methode-label" for="especes">
+                <span class="methode-icon">💵</span>
+                <span class="methode-nom">Espèces</span>
+              </label>
+            </div>
+
+          </div>
+
+          <!-- Total -->
+          <div class="summary">
+            <div>
+              <div style="font-weight: 600;">Total à payer</div>
+              <div style="font-size: 12px; color: var(--muted);">{{ nb_jours }} jour{{ nb_jours|pluralize }} × {{ reservation_data.voiture_prix }} FCFA</div>
+            </div>
+            <strong>{{ montant|floatformat:0 }} FCFA</strong>
+          </div>
+
+          <button type="submit" class="btn" id="btnPayer" disabled>
+            <span>Confirmer le paiement</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const radios = document.querySelectorAll('input[type="radio"][name="methode"]');
+    const btn = document.getElementById('btnPayer');
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+{% endblock  %}

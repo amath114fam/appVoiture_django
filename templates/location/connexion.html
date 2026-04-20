@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="contact">
+    <div class="carte" id="img-login">
+        <img src="/static/images/baniere1.png" alt="" id="tof">
+    </div>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% if error %}
+        <p style="color:red;">{{ error }}</p>
+        {% endif %}
+        <p style="color: #3374FF; font-weight: bold;">Se connecter</p>
+
+        <input type="text" name="username" placeholder="Nom d'utilisateur" required>
+
+        <input type="password" name="password" placeholder="Votre mot de passe" required>
+
+        <button type="submit">Se connecter</button>
+
+        <p class="compte">
+            Pas de compte <a href="{% url "inscription" %}">S'inscrire</a>
+        </p>
+    </form>
+</section>
+{% endblock content %}
