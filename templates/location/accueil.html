@@ -22,19 +22,31 @@
 
 <!-- VOITURES (STATIQUE EXEMPLE) -->
 <section class="voiture" id="voiture">
-    {% for voiture in voitures  %}
+
+    {% for voiture in voitures %}
     <div class="cart-voiture">
-        <img src="{{voiture.image.url}}" alt="">
+        <img src="{{ voiture.image.url }}" alt="">
+
         <div class="cart-car">
-            <h2>Marque: Toyota</h2>
-            <p><strong>Modèle: {{voiture.modele}}</strong></p>
-            <p><strong>Matricule: {{voiture.marque}}</strong></p>
-            <p><strong>Prix: {{voiture.prix}} FCFA</strong></p>
+            <h2>Marque: {{ voiture.marque }}</h2>
+            <p><strong>Modèle: {{ voiture.modele }}</strong></p>
+            <p><strong>Matricule: {{ voiture.matricule }}</strong></p>
+            <p><strong>Prix: {{ voiture.prix }} FCFA</strong></p>
+
             {% if voiture.statut == "en_location" %}
-            <p><strong>Statut: </strong><strong style="color:red">En location</strong></p>
+                <p>
+                    <strong>Statut:</strong>
+                    <strong style="color:red">En location</strong>
+                </p>
             {% else %}
-            <p><strong>Statut: </strong><strong style="color:green">Disponible</strong></p>
-            <a href="{% url "creer_location" voiture.id_voiture %}">Louer</a>
+                <p>
+                    <strong>Statut:</strong>
+                    <strong style="color:green">Disponible</strong>
+                </p>
+
+                <a href="{% url 'creer_location' voiture.id_voiture %}">
+                    Louer
+                </a>
             {% endif %}
         </div>
     </div>
@@ -42,6 +54,36 @@
 
 </section>
 
+{% if is_paginated %}
+<nav class="pagination-nav">
+    <ul class="pagination-list">
+
+        {% if page_obj.has_previous %}
+        <li class="pagination-item">
+            <a class="pagination-link pagination-arrow" href="?page={{ page_obj.previous_page_number }}">
+                &#8249;
+            </a>
+        </li>
+        {% endif %}
+
+        {% for num in paginator.page_range %}
+        <li class="pagination-item">
+            <a class="pagination-link {% if page_obj.number == num %}pagination-active{% endif %}"
+               href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="pagination-item">
+            <a class="pagination-link pagination-arrow" href="?page={{ page_obj.next_page_number }}">
+                &#8250;
+            </a>
+        </li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
 <!-- A PROPOS -->
 <section class="experiences">
     <h1>A PROPOS DE <span>FAM'S CARS</span></h1>

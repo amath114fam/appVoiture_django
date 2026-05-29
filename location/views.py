@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
+from django.views.generic import ListView, UpdateView, DeleteView, DetailView
 from .models import Voiture, Reservation, Paiement
 from .forms import InscriptionForm
 from datetime import date, datetime
@@ -7,12 +8,13 @@ from datetime import date, datetime
 
 
 # Create your views here.
-def accueil(request):
-    voiture = Voiture.objects.all()
-    context = {
-        'voitures' : voiture
-    }
-    return render(request, 'location/accueil.html', context)
+class accueil(ListView):
+    model = Voiture
+    template_name = 'location/accueil.html'
+    context_object_name = 'voitures'
+    paginate_by = 2
+
+
 
 def inscription(request):
     if request.method == 'POST':
@@ -49,21 +51,24 @@ def creer_location(request, id_voiture):
                 'today': date.today(),
                 'erreur': 'Veuillez renseigner les deux dates.'
             })
+        
+        date_debut = datetime.strptime(date_debut, '%Y-%m-%d').date()
+        date_fin = datetime.strptime(date_fin, '%Y-%m-%d').date() 
 
-        if date_fin < date_debut:
+        if date_fin < date_debut or date_debut < date.today():
             return render(request, 'location/reservation.html', {
                 'voiture': voiture,
                 'utilisateur_nom': utilisateur.username,
                 'utilisateur_email': utilisateur.email,
                 'today': date.today(),
-                'erreur': 'La date de fin doit être après la date de début.'
+                'erreur': 'La date de fin doit être après la date de début ou supérieur à ajourdhui'
             })
 
         # Création de la réservation
         request.session['reservation_en_cours'] = {
             'id_voiture': id_voiture,
-            'dateDebut': date_debut,
-            'dateFin': date_fin,
+            'dateDebut': date_debut.strftime('%Y-%m-%d'),  # date → string
+            'dateFin': date_fin.strftime('%Y-%m-%d'),  
             'voiture_marque': voiture.marque,
             'voiture_modele': voiture.modele,
             'voiture_prix': float(voiture.prix),

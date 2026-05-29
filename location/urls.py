@@ -1,9 +1,10 @@
 from django.urls import path
 from . import views
+from .views import accueil
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
-    path('', views.accueil, name="accueil"),
+    path('', accueil.as_view(), name="accueil"),
     path('inscription/', views.inscription, name="inscription"),
     path('login/', auth_views.LoginView.as_view(template_name='location/connexion.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='/'), name='logout'),
